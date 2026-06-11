@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bank management</title>
+  </head>
+  <body>
+    <style>
+      * {
+        margin: 20px;
+        padding: 0;
+        font-family: "Poppins", sans-serif;
+      }
+      body {
+        background-color: grey;
+        color: white;
+        text-align: center;
+      }
+      input {
+        padding: 10px;
+        border: 2px solid white;
+        background: transparent;
+        border-radius: 8px;
+        color: white;
+      }
+      button {
+        color: white;
+        padding: 10px;
+        border: 2px solid white;
+        background: transparent;
+        border-radius: 8px;
+      }
+      .first {
+        /* display: none; */
+        padding: 10px;
+        border-radius: 8px;
+        border: 2px solid white;
+      }
+      .second {
+        display: none;
+        border-radius: 8px;
+        border: 2px solid white;
+      }
+    </style>
+    <section class="first">
+      <label>Enter Your name</label>
+      <br />
+      <input class="firstInput" type="text" placeholder="Enter Here" />
+      <br />
+      <br />
+      <br />
+      <label>Enter Your password</label>
+      <br />
+      <input class="secondInput" type="password" placeholder="Enter Here" />
+      <br />
+      <br />
+      <button class="btn1">submit it</button>
+    </section>
+    <section class="second">
+      <br />
+      <label>Salary</label>
+      <br />
+      <input
+        class="sectTwoInput"
+        type="text"
+        placeholder="Enter Your Salary Here"
+      />
+      <button class="btn2">add</button>
+      <ul class="itemlist"></ul>
+    </section>
+    <script>
+      let fstInput = document.querySelector(".firstInput");
+      let scndInput = document.querySelector(".secondInput");
+      let btn1 = document.querySelector(".btn1");
+      let sectionOne = document.querySelector(".first");
+      let sectionTwo = document.querySelector(".second");
+      let btn2 = document.querySelector(".btn2");
+      let input22 = document.querySelector(".sectTwoInput");
+      let list_1 = document.querySelector(".itemlist");
+
+      function firstsect() {
+        btn1.addEventListener("click", () => {
+          sectionOne.style.display = "block";
+          sectionTwo.style.display = "none";
+
+          localStorage.setItem("firstInput", fstInput.value);
+          localStorage.setItem("secondInput", scndInput.value);
+
+          const savedFirst = localStorage.getItem("firstInput");
+          const savedSecond = localStorage.getItem("secondInput");
+
+          console.log("Saved succesfully");
+
+          sectionOne.style.display = "none";
+          sectionTwo.style.display = "block";
+        });
+      }
+      firstsect();
+
+      function secondsect() {
+        btn2.addEventListener("click", () => {
+          // console.log(input22.value)
+          const value = input22.value.trim();
+
+          if (value !== "") {
+            const li = document.createElement("li");
+            li.textContent = value;
+
+            let deletebtn = document.createElement("button");
+            deletebtn.textContent = "Delete";
+            deletebtn.addEventListener("click", () => {
+              li.remove();
+            });
+
+            li.appendChild(deletebtn);
+            list_1.appendChild(li);
+            input22.value = "";
+          }
+        });
+      }
+      secondsect();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WhatsApp-style Chat</title>
+    <style>
+        /* WhatsApp-like styling */
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #ece5dd;
+        }
+
+        .chat-container {
+            max-width: 800px;
+            margin: 0 auto;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background: url('whatsapp-bg.png') center/cover;
+        }
+
+        .chat-header {
+            background: #075e54;
+            color: white;
+            padding: 15px;
+            display: flex;
+            align-items: center;
+        }
+
+        .chat-messages {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+        }
+
+        .message {
+            margin-bottom: 15px;
+            max-width: 70%;
+            clear: both;
+        }
+
+        .received {
+            background: white;
+            padding: 10px 15px;
+            border-radius: 8px;
+            float: left;
+        }
+
+        .sent {
+            background: #dcf8c6;
+            padding: 10px 15px;
+            border-radius: 8px;
+            float: right;
+        }
+
+        .input-container {
+            background: white;
+            padding: 15px;
+            display: flex;
+            gap: 10px;
+            border-top: 1px solid #ddd;
+        }
+
+        input[type="text"] {
+            flex: 1;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 20px;
+            outline: none;
+        }
+
+        button {
+            background: #075e54;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+        }
+
+        .next-page-link {
+            color: #075e54;
+            text-decoration: underline;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div class="chat-container">
+        <div class="chat-header">
+            <h2>Message Support</h2>
+        </div>
+
+        <div class="chat-messages" id="chatMessages">
+            <div class="message received">
+                Welcome! How can we help you today? 😊
+            </div>
+        </div>
+
+        <div class="input-container">
+            <input type="text" id="messageInput" placeholder="Type a message">
+            <button onclick="sendMessage()">Send</button>
+        </div>
+    </div>
+
+    <script>
+        // Simple chat functionality
+        function sendMessage() {
+            const input = document.getElementById('messageInput');
+            const message = input.value.trim();
+            
+            if (message) {
+                // Add user's message
+                const userDiv = document.createElement('div');
+                userDiv.className = 'message sent';
+                userDiv.textContent = message;
+                document.getElementById('chatMessages').appendChild(userDiv);
+
+                // Simulate bot response
+                setTimeout(() => {
+                    const botDiv = document.createElement('div');
+                    botDiv.className = 'message received';
+                    
+                    // Add navigation link after specific message
+                    if (message.toLowerCase().includes('next page')) {
+                        botDiv.innerHTML = 'Click here to go to the next page: <span class="next-page-link" onclick="goToNextPage()">Continue →</span>';
+                    } else {
+                        botDiv.textContent = getBotResponse(message);
+                    }
+                    
+                    document.getElementById('chatMessages').appendChild(botDiv);
+                }, 1000);
+
+                input.value = '';
+            }
+        }
+
+        // Bot response logic
+        function getBotResponse(userMessage) {
+            const responses = [
+                "Thanks for your message!",
+                "Could you please elaborate?",
+                "Our team will get back to you shortly.",
+                "Would you like to visit the next page? Type 'next page'"
+            ];
+            return responses[Math.floor(Math.random() * responses.length)];
+        }
+
+        // Navigation to next page
+        function goToNextPage() {
+            window.location.href = "next-page.html"; // Change to your next page URL
+        }
+
+        // Enter key support
+        document.getElementById('messageInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                sendMessage();
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,82 @@
+
+body{
+    background-color: rgb(22, 224, 255);
+}
+
+.photo{
+    gap: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: start;
+}
+
+img{
+    width : 60px;
+    border-radius: 100px;
+}
+
+header{
+    
+    display: flex;
+    align-items: center;
+    justify-content: start;
+
+}
+
+h1{
+    margin-left: 400px;
+}
+
+.form{
+    margin-left: 30px;
+}
+label{
+    margin-left: 33%;
+}
+
+.form_container{
+    background-color: rgb(128, 255, 0);
+    width: 200px;
+    margin: 5px auto;
+    padding: 20px;
+    border: 2px;
+    border-color: solid black;
+    border-radius: 10px;
+    box-shadow: 3px 3px 10px rgb(34, 31, 31);
+}
+
+label{
+    display: flex;
+    justify-content: space-between;
+    flex-direction: column;
+}
+
+input {
+    padding: 8px;
+    margin-bottom: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+button{
+    margin-left: 50%;
+    box-shadow: 3px 3px 10px rgb(255, 0, 0);
+    border-radius: 10px;
+    background-color: aquamarine;
+}
+
+p{
+    display: flex;
+    justify-content: center;
+}
+
+.logo{
+    gap: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: start;
+}
+
+.picture{
+    margin-left: 1000px;
+    background-color: rgb(22, 224, 255);
+}

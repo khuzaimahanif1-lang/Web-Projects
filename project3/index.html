@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>E-commerce Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+    integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+
+<body>
+  <header>
+    <div class="logo">Dashboard</div>
+    <input type="text" placeholder="Search...">
+    <div class="profile">👤</div>
+  </header>
+
+  <div class="container">
+    <aside>
+      <ul>
+        <li>Dashboard</li>
+        <li><i class="fa-solid fa-cart-shopping"></i> Orders</li>
+        <li><i class="fa-brands fa-product-hunt"></i> Products</li>
+        <li><i class="fa-solid fa-person"></i> Customers</li>
+        <li><i class="fa-solid fa-coins"></i> Finance</li>
+        <li><i class="fa-solid fa-person"></i> Users & Rolls</li>
+        <li><i class="fa-solid fa-product-hunt"></i> Marketing</li>
+        <li><i class="fa-solid fa-gear"></i> Settings</li>
+      </ul>
+    </aside>
+
+    <!-- Main dashboard area (content loads dynamically here) -->
+    <main></main>
+  </div>
+
+  <!-- Products Section -->
+  <section class="products">
+    <div class="productheading">
+      <h1>Products</h1>
+    </div>
+    <button id="addProductBtn">+ Add Product</button>
+    <table class="product-table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Name</th>
+          <th>Price</th>
+          <th>Stock</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody id="productTableBody"></tbody>
+    </table>
+
+    <div class="productheading2">
+      <h2>Add Product</h2>
+    </div>
+    <form id="productForm">
+      <label>Product Name</label>
+      <input type="text" id="productName" required>
+
+      <label>Price</label>
+      <input type="number" id="productPrice" required>
+
+      <label>Stock</label>
+      <input type="number" id="productStock" required>
+
+      <label>Category</label>
+      <select id="productCategory">
+        <option>Electronics</option>
+        <option>Clothing</option>
+        <option>Books</option>
+      </select>
+
+      <button type="submit">Save</button>
+    </form>
+  </section>
+
+  <!-- Orders Section -->
+  <section class="products">
+    <div class="productheading">
+      <h1>Orders</h1>
+    </div>
+    <button id="addOrderBtn">+ Add Order</button>
+    <table class="product-table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Customer</th>
+          <th>Product</th>
+          <th>Price</th>
+          <th>Address</th>
+          <th>Date</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody id="orderTableBody"></tbody>
+    </table>
+
+    <div class="productheading2">
+      <h2>Add Order</h2>
+    </div>
+    <form id="orderForm">
+      <label>Customer Name</label>
+      <input type="text" id="orderName" required>
+
+      <label>Product</label>
+      <div class="orderproduct"></div> <!-- dropdown will be injected here -->
+
+      <label>Price</label>
+      <input type="number" id="orderPrice" required>
+
+      <label>Category</label>
+      <select id="orderCategory">
+        <option>Electronics</option>
+        <option>Clothing</option>
+        <option>Books</option>
+      </select>
+
+      <label>Address</label>
+      <input type="text" id="orderAddress" required>
+
+      <button type="submit">Save</button>
+    </form>
+
+  </section>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="app.js"></script>
+</body>
+
+</html>
